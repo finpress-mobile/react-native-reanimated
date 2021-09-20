@@ -8,7 +8,7 @@ def json = new JsonSlurper().parseText(inputFile.text)
 def reactNativeVersion = json.version as String
 def (major, minor, patch) = reactNativeVersion.tokenize('.')
 
-def engine = "jsc"
+def engine = "hermes"
 
 abstract class replaceSoTask extends DefaultTask {
     public static String appName = ":app"
