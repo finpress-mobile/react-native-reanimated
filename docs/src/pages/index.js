@@ -12,11 +12,11 @@ const screenshotUrl = 'img/3.gif';
 
 const boxes = [
   {
-    title: <>Animate with more ease than ever before👍</>,
+    title: <>Animate with more ease than ever before</>,
     description: (
       <>
         Complexity reduced from tens to just a few methods. Try it out today:
-        Check out our <a href="docs/next/about">Documentation</a>.
+        Check out our <a href="docs/">Documentation</a>.
       </>
     ),
   },
@@ -39,7 +39,7 @@ const bannerDescription =
 const blogUrl =
   'https://blog.swmansion.com/introducing-reanimated-2-752b913af8b3';
 const exampleUrl =
-  'https://github.com/software-mansion/react-native-reanimated/tree/master/Example';
+  'https://github.com/software-mansion/react-native-reanimated/tree/main/Example';
 const playgroundUrl =
   'https://github.com/software-mansion-labs/reanimated-2-playground';
 const tryItOutDecription =
@@ -71,7 +71,7 @@ function Hero() {
                   'button button--primary button--lg',
                   styles.getStarted
                 )}
-                to={useBaseUrl('docs/next')}>
+                to={useBaseUrl('docs')}>
                 View Docs
               </Link>
               <Link
@@ -143,7 +143,7 @@ function BannerSection() {
                   'button button--primary button--lg',
                   styles.getStarted
                 )}
-                to={useBaseUrl('docs/next/installation')}>
+                to={useBaseUrl('docs/installation')}>
                 Getting Started Guide
               </Link>
             </div>
@@ -180,7 +180,7 @@ function Home() {
               <div className="col col--7 text--center col--bottom-section">
                 <h2>Try it out</h2>
                 <p>{tryItOutDecription}</p>
-                <div class="item screenshot-container">
+                <div className="item screenshot-container">
                   <img src={screenshotUrl} alt="Reanimated screenshot" />
                 </div>
                 <div>
@@ -204,10 +204,46 @@ function Home() {
                 </div>
                 <p>
                   Or just go to{' '}
-                  <a href="docs/next/installation">Documentation page</a> to see
-                  how you can run it locally with React Native on both Android
-                  and iOS.
+                  <a href="docs/fundamentals/installation">
+                    Documentation page
+                  </a>{' '}
+                  to see how you can run it locally with React Native on both
+                  Android and iOS.
                 </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section>
+          <div className="container">
+            <div className="row row--center">
+              <div className="col col--7 text--center col--bottom-section">
+                <h2>Sponsors</h2>
+                <p>
+                  We really appreciate our sponsors! Thanks to them we can
+                  develop our library and make the react-native world a better
+                  place. Special thanks for:
+                </p>
+                <div className="row row--center">
+                  <div style={{ 'margin-right': '40px' }}>
+                    <a href="https://www.shopify.com/">
+                      <img
+                        class="imageHolder-sponsor"
+                        src="https://avatars1.githubusercontent.com/u/8085?v=3&s=100"
+                      />
+                    </a>
+                    <h6>Shopify</h6>
+                  </div>
+                  <div>
+                    <a href="https://expo.dev">
+                      <img
+                        class="imageHolder-sponsor"
+                        src="https://avatars2.githubusercontent.com/u/12504344?v=3&s=100"
+                      />
+                    </a>
+                    <h6>Expo</h6>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

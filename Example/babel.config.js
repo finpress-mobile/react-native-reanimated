@@ -2,8 +2,12 @@ module.exports = (api) => {
   const isWeb = api.caller(isTargetWeb);
 
   return {
-    presets: ['babel-preset-expo'],
+    presets: [
+      '@babel/preset-typescript',
+      'module:metro-react-native-babel-preset',
+    ],
     plugins: [
+      '@babel/plugin-proposal-optional-chaining',
       '@babel/plugin-transform-modules-commonjs',
       '../plugin',
       isWeb
@@ -11,7 +15,7 @@ module.exports = (api) => {
             'module-resolver',
             {
               alias: {
-                'react-native-reanimated': './Animated/Animated.js',
+                'react-native-reanimated': './Animated/',
               },
             },
           ]
@@ -23,7 +27,7 @@ module.exports = (api) => {
                 react: './node_modules/react',
                 'react-native': './node_modules/react-native',
                 '@babel': './node_modules/@babel',
-                fbjs: './node_modules/fbjs',
+                'lodash.isequal': './node_modules/lodash.isequal',
                 'hoist-non-react-statics':
                   './node_modules/hoist-non-react-statics',
                 invariant: './node_modules/invariant',

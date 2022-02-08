@@ -1,22 +1,27 @@
-#include "Logger.h"
 #include "AndroidLogger.h"
 #include <android/log.h>
+#include "Logger.h"
 #define APPNAME "NATIVE_REANIMATED"
 
-std::unique_ptr<LoggerInterface> Logger::instance = std::unique_ptr<AndroidLogger>(new AndroidLogger());
+namespace reanimated {
 
-void AndroidLogger::log(const char* str) {
-    __android_log_print(ANDROID_LOG_VERBOSE, APPNAME, "%s", str);
+std::unique_ptr<LoggerInterface> Logger::instance =
+    std::make_unique<AndroidLogger>();
+
+void AndroidLogger::log(const char *str) {
+  __android_log_print(ANDROID_LOG_VERBOSE, APPNAME, "%s", str);
 }
 
 void AndroidLogger::log(double d) {
-    __android_log_print(ANDROID_LOG_VERBOSE, APPNAME, "%f", d);
+  __android_log_print(ANDROID_LOG_VERBOSE, APPNAME, "%f", d);
 }
 
 void AndroidLogger::log(int i) {
-    __android_log_print(ANDROID_LOG_VERBOSE, APPNAME, "%d", i);
+  __android_log_print(ANDROID_LOG_VERBOSE, APPNAME, "%d", i);
 }
 
 void AndroidLogger::log(bool b) {
-    __android_log_print(ANDROID_LOG_VERBOSE, APPNAME, "%s", b ? "true" : "false");
+  __android_log_print(ANDROID_LOG_VERBOSE, APPNAME, "%s", b ? "true" : "false");
 }
+
+} // namespace reanimated

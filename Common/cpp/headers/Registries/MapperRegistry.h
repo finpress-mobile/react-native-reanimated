@@ -1,12 +1,13 @@
 #pragma once
 
-#include <vector>
-#include <unordered_map>
 #include <jsi/jsi.h>
-
-namespace reanimated {
+#include <memory>
+#include <unordered_map>
+#include <vector>
 
 using namespace facebook;
+
+namespace reanimated {
 
 class Mapper;
 
@@ -16,7 +17,7 @@ class MapperRegistry {
   void updateOrder();
   bool updatedSinceLastExecute = false;
 
-public:
+ public:
   void startMapper(std::shared_ptr<Mapper> mapper);
   void stopMapper(unsigned long id);
 
@@ -25,4 +26,4 @@ public:
   bool needRunOnRender();
 };
 
-}
+} // namespace reanimated
