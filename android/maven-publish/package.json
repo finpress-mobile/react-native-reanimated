@@ -1,0 +1,12 @@
+{
+    "dependencies": {
+        "react-native-reanimated": "2.2.4"
+    },
+    "devDependencies": {
+        "react-native": "0.66.2",
+        "patch-package": "6.2.2"
+    },
+    "scripts": {
+        "postinstall": "patch-package"
+    }
+}
