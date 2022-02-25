@@ -1,4 +1,2 @@
-before_install:
-   - android/gradlew -p android/maven-publish/node-gradle npmInstall
 install:
-   - android/gradlew -p android/maven-publish :react-native-reanimated:publishToMavenLocal
+   - android/gradlew -p android-npm publishToMavenLocal
