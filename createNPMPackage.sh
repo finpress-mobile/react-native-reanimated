@@ -6,30 +6,24 @@ ROOT=$(pwd)
 
 unset CI
 
-versions=("0.67.0-rc.2" "0.66.1" "0.65.1" "0.64.1" "0.63.3")
-version_name=("67" "66" "65" "64" "63")
+# Specify the RN version and engine to be used for generating the Android binaries
+version="0.66.2"
+version_name="66"
+for_hermes="True"
+engine="hermes"
 
-for index in {0..4}
-do
-  yarn add react-native@"${versions[$index]}"
-  for for_hermes in "True" "False"
-  do
-    engine="jsc"
-    if [ "$for_hermes" == "True" ]; then
-      engine="hermes"
-    fi
-    echo "engine=${engine}"
+echo "Generating Android binaries for RN version '$version' and engine '$engine'"
 
-    cd android 
-    gradle clean
+yarn add react-native@"${version}"
 
-    FOR_HERMES=${for_hermes} gradle :assembleDebug
-    cd $ROOT
+cd android 
+gradle clean
 
-    rm -rf android-npm/react-native-reanimated-"${version_name[$index]}-${engine}".aar
-    cp android/build/outputs/aar/*.aar android-npm/react-native-reanimated-"${version_name[$index]}-${engine}".aar
-  done
-done
+FOR_HERMES=${for_hermes} gradle :assembleDebug
+cd $ROOT
+
+rm -rf android-npm/react-native-reanimated-"${version_name}-${engine}".aar
+cp android/build/outputs/aar/*.aar android-npm/react-native-reanimated-"${version_name}-${engine}".aar
 
 rm -rf libSo
 mkdir libSo
@@ -42,7 +36,7 @@ rm -r $(find . ! -name '.' ! -name 'jni' -maxdepth 1)
 rm $(find . -name '*libc++_shared.so')
 cd ../..
 
-yarn add react-native@0.67.0-rc.2 --dev
+yarn add react-native@"${version}" --dev
 
 mv android android-temp
 mv android-npm android
