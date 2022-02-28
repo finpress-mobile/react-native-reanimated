@@ -1,0 +1,2 @@
+install:
+   - android/gradlew -p android-npm publishToMavenLocal
