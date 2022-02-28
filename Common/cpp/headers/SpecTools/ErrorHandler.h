@@ -1,7 +1,10 @@
 #pragma once
 
-#include <string>
 #include "Scheduler.h"
+#include <string>
+
+namespace reanimated
+{
 
 struct ErrorWrapper {
   std::string message = "";
@@ -21,8 +24,10 @@ class ErrorHandler {
     }
     virtual std::shared_ptr<Scheduler> getScheduler() = 0;
     virtual std::shared_ptr<ErrorWrapper> getError() = 0;
-    virtual void setError(const char *message) = 0;
+    virtual void setError(std::string message) = 0;
     virtual ~ErrorHandler() {}
   protected:
     virtual void raiseSpec() = 0;
 };
+
+}

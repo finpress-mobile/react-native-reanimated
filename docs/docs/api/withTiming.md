@@ -8,9 +8,21 @@ Starts a time based animation.
 
 ### Arguments
 
-#### `toValue` [number]
+#### `toValue` [number | string]
 
 The target value at which the animation should conclude.
+It can be specified as a color value by providing string like: `rgba(255, 105, 180, 0)`.
+
+Currently supported formats are:
+
+- `"rgb(r, g, b)"`
+- `"rgba(r, g, b, a)"`
+- `"hsl(h, s, l)"`
+- `"hsla(h, s, l, a)"`
+- `"#rgb"`
+- `"#rgba"`
+- `"#rrggbb"`
+- `"#rrggbbaa"`
 
 #### `options` [object]
 
@@ -24,7 +36,7 @@ Allowed parameters are listed below:
 
 For `easing` parameter we recommend using one of the pre-configured worklets defined in `Easing` module.
 
-#### `callback` [function](optional)
+#### `callback` [function]\(optional\)
 
 The provided function will be called when the animation is complete.
 In case the animation is cancelled, the callback will receive `false` as the argument, otherwise it will receive `true`.
@@ -37,7 +49,7 @@ This method returns an animation object. It can be either assigned directly to a
 
 ```js
 import { Button } from 'react-native';
-import {
+import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withTiming,

@@ -19,7 +19,7 @@ Shared Values are just javascript objects, so you can pass them to children comp
 
 #### `initialValue` [number|string|bool|Object|Array|Function]
 
-The first and only argument takes the initial value, which could be any of the primitive JavaScript types, and assigns it as the initial value of the created Shared Value.
+The first argument takes the initial value, which could be any of the primitive JavaScript types, and assigns it as the initial value of the created Shared Value.
 The value then can be read from the Shared Value reference using `.value` attribute.
 
 ### Returns
@@ -31,7 +31,7 @@ The reference is an object with `.value` property, that can be accessed and modi
 
 In the below example we render a button, which triggers random updates of a shared value directly from the React Native JS thread.
 
-```js {6}
+```js {5}
 import { Button } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 

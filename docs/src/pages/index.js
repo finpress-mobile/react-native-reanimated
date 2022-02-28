@@ -12,11 +12,11 @@ const screenshotUrl = 'img/3.gif';
 
 const boxes = [
   {
-    title: <>Animate with more ease than ever before👍</>,
+    title: <>Animate with more ease than ever before</>,
     description: (
       <>
         Complexity reduced from tens to just a few methods. Try it out today:
-        Check out our <a href="docs/next/about">Documentation</a>.
+        Check out our <a href="docs/">Documentation</a>.
       </>
     ),
   },
@@ -71,7 +71,7 @@ function Hero() {
                   'button button--primary button--lg',
                   styles.getStarted
                 )}
-                to={useBaseUrl('docs/next')}>
+                to={useBaseUrl('docs')}>
                 View Docs
               </Link>
               <Link
@@ -143,7 +143,7 @@ function BannerSection() {
                   'button button--primary button--lg',
                   styles.getStarted
                 )}
-                to={useBaseUrl('docs/next/installation')}>
+                to={useBaseUrl('docs/installation')}>
                 Getting Started Guide
               </Link>
             </div>
@@ -180,7 +180,7 @@ function Home() {
               <div className="col col--7 text--center col--bottom-section">
                 <h2>Try it out</h2>
                 <p>{tryItOutDecription}</p>
-                <div class="item screenshot-container">
+                <div className="item screenshot-container">
                   <img src={screenshotUrl} alt="Reanimated screenshot" />
                 </div>
                 <div>
@@ -204,9 +204,9 @@ function Home() {
                 </div>
                 <p>
                   Or just go to{' '}
-                  <a href="docs/next/installation">Documentation page</a> to see
-                  how you can run it locally with React Native on both Android
-                  and iOS.
+                  <a href="docs/installation">Documentation page</a> to see how
+                  you can run it locally with React Native on both Android and
+                  iOS.
                 </p>
               </div>
             </div>

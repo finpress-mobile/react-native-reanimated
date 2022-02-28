@@ -3,6 +3,9 @@
 #include <string>
 #include <fbjni/fbjni.h>
 
+namespace reanimated
+{
+
 using namespace facebook::jni;
 
 AndroidErrorHandler::AndroidErrorHandler(std::shared_ptr<Scheduler> scheduler) {
@@ -30,9 +33,11 @@ std::shared_ptr<ErrorWrapper> AndroidErrorHandler::getError() {
     return this->error;
 }
 
-void AndroidErrorHandler::setError(const char *message) {
+void AndroidErrorHandler::setError(std::string message) {
   if (error->handled) {
     error->message = message;
     error->handled = false;
   }
+}
+
 }

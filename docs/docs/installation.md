@@ -17,21 +17,41 @@ Please follow the below instructions for Android and iOS.
 We realize the project setup is very complex and you may not want to add that to your existing app rightaway.
 If you just want to play with Reanimated 2, we made a clean repo that has all the steps configured so that you can pull it from github and give the new version a shot.
 
-[Visit the Playground repo here](https://github.com/software-mansion-labs/reanimated-2-playground) or copy the command below to do a git checkout:
+[Visit the Playground repo here](https://github.com/software-mansion-labs/reanimated-2-playground) or copy the command below to do a git clone:
 
 ```bash
-> git checkout git@github.com:software-mansion-labs/reanimated-2-playground.git
+> git clone git@github.com:software-mansion-labs/reanimated-2-playground.git
 ```
 
 Continue with the instruction below if you'd like to install Reanimated v2 on an existing or new React Native project.
 
 ## Installing the package
 
+:::caution
+
+Please note that Reanimated 2 doesn't support remote debugging, only Flipper can be used for debugging.
+
+:::
+
 First step is to install `react-native-reanimated` alpha as a dependency in your project:
 
 ```bash
-> yarn add react-native-reanimated@alpha
+> yarn add react-native-reanimated@next
 ```
+
+### Reanimated 2 in Expo
+
+To use experimental support of Reanimated 2 in the Expo managed apps follow [their installation instructions](https://docs.expo.io/versions/latest/sdk/reanimated/).
+
+### Using master branch builds
+
+To use Reanimated 2 built from the master branch:
+
+- go to the ["Build npm package" workflow in Reanimated repository](https://github.com/software-mansion/react-native-reanimated/actions?query=workflow%3A%22Build+npm+package%22)
+- select latest build and download `react-native-reanimated-2.0.0-alpha.tgz` artifact
+- run `tar zxvf react-native-reanimated-2.0.0-alpha.tgz.zip` to unpack zip (or unpack it manually)
+- run `yarn add file:react-native-reanimated-2.0.0-*.tgz` to install the package
+- run `cd android && ./gradlew clean`
 
 ## Babel plugin
 
@@ -47,7 +67,11 @@ Add Reanimated's babel plugin to your `babel.config.js`:
   };
 ```
 
-> **_NOTE:_** Reanimated plugin has to be listed last.
+:::caution
+
+Reanimated plugin has to be listed last.
+
+:::
 
 ## Android
 
@@ -59,7 +83,7 @@ project.ext.react = [
 ]
 ```
 
-2. Plug Reanimated
+2. Plug Reanimated in `MainApplication.java`
 
 ```java {1-2,12-15}
   import com.facebook.react.bridge.JSIModulePackage; // <- add
@@ -81,116 +105,59 @@ project.ext.react = [
   ...
 ```
 
-You can refer [to this diff](https://github.com/software-mansion-labs/reanimated-2-playground/commit/938d494e9512d9fb82c30c23cc80f82c02abd9ea) that presents the set of the above changes made to a fresh react native project in our [Playground repo](https://github.com/software-mansion-labs/reanimated-2-playground).
+:::info
+
+In previous releases, we required an additional step which is turning on Turbo Modules.
+If you are upgrading from alpha.{ <=3 } please remove the following lines:
+
+```Java
+static {
+   ReactFeatureFlags.useTurboModules = true;
+ }
+```
+
+from `MainActivity.java`.
+
+:::
+
+You can refer [to this diff](https://github.com/software-mansion-labs/reanimated-2-playground/pull/8/commits/71642dbe7bd96eb41df5b9f59d661ab15f6fc3f8) that presents the set of the above changes made to a fresh react native project in our [Playground repo](https://github.com/software-mansion-labs/reanimated-2-playground).
+
+### Proguard
+
+If you're using Proguard, make sure to add rule preventing it from optimizing Turbomodule classes:
+
+```
+-keep class com.facebook.react.turbomodule.** { *; }
+```
 
 ## iOS
 
-Steps here are adapted directly from [React Native's RNTester app](https://github.com/facebook/react-native/blob/master/RNTester/RNTester/AppDelegate.mm), that is configured to use Turbo Modules.
-Most of the changes aren't specific to Reanimated but rather to Turbo Modules itself.
-If your iOS app is already using Turbo Modules, you can likely skip some of the steps below.
-If not, after making those changes your app will be compatible with Turbo Modules which may help with future React Native upgrades.
+Run `pod install` in the `ios/` directory.
 
-1. `cd ios && pod install && cd ..`
+:::info
 
-2. Rename `AppDelegate.m` to `AppDelegate.mm`.
-  > **_NOTE:_** It's important to do it with Xcode.
-3. Add AppDelegate category in `AppDelegate.mm`.
+In previous releases, the installation process was manual and required turning turbo modules on. Some libraries break when turbo modules are enabled so we decided to change our approach and we no longer
+use the standard way for registering a turbo module. It let us simplify the installation process and as a result, you can safely
+undo all installation steps from the [previous instruction](https://github.com/software-mansion/react-native-reanimated/blob/2.0.0-alpha.4/docs/docs/installation.md#ios).
 
-```objectivec {1-2,4-7}
-#import <React/RCTCxxBridgeDelegate.h>
-#import <ReactCommon/RCTTurboModuleManager.h>
-...
-@interface AppDelegate() <RCTCxxBridgeDelegate, RCTTurboModuleManagerDelegate> {
-    RCTTurboModuleManager *_turboModuleManager;
-}
-@end
+:::
+
+:::tip
+
+If you want to turn off autoinstall on iOS please add the following compilation flag:
+`DONT_AUTOINSTALL_REANIMATED`.
+It can be done by pasting:
+
+```js
+post_install do |installer|
+   installer.pods_project.targets.each do |target|
+       target.build_configurations.each do |config|
+           config.build_settings['OTHER_CPLUSPLUSFLAGS'] = '-DDONT_AUTOINSTALL_REANIMATED'
+       end
+   end
+end
 ```
 
-4. Enable TurboModules in `AppDelegate.mm`.
+to your `Podfile`. Don't forget to run `pod install` after doing that.
 
-```objectivec {3}
-  + (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
-  {
-    RCTEnableTurboModule(YES); // <- add
-```
-
-5. Add remaining methods needed to configure Turbo Modules and Reanimated module in particular – all changes should be made in `AppDelegate.mm`.
-
-```objectivec
-// add headers (start)
-#import <React/RCTDataRequestHandler.h>
-#import <React/RCTFileRequestHandler.h>
-#import <React/RCTHTTPRequestHandler.h>
-#import <React/RCTNetworking.h>
-#import <React/RCTLocalAssetImageLoader.h>
-#import <React/RCTGIFImageDecoder.h>
-#import <React/RCTImageLoader.h>
-#import <React/JSCExecutorFactory.h>
-#import <RNReanimated/RETurboModuleProvider.h>
-#import <RNReanimated/REAModule.h>
-// add headers (end)
-...
-@implementation AppDelegate // changes should be made within AppDelegate's implementation
-...
-
-- (std::unique_ptr<facebook::react::JSExecutorFactory>)jsExecutorFactoryForBridge:(RCTBridge *)bridge
-{
-  _bridge_reanimated = bridge;
-  _turboModuleManager = [[RCTTurboModuleManager alloc] initWithBridge:bridge delegate:self];
- #if RCT_DEV
-  [_turboModuleManager moduleForName:"RCTDevMenu"]; // <- add
- #endif
- __weak __typeof(self) weakSelf = self;
- return std::make_unique<facebook::react::JSCExecutorFactory>([weakSelf, bridge](facebook::jsi::Runtime &runtime) {
-   if (!bridge) {
-     return;
-   }
-   __typeof(self) strongSelf = weakSelf;
-   if (strongSelf) {
-     [strongSelf->_turboModuleManager installJSBindingWithRuntime:&runtime];
-   }
- });
-}
-
-- (Class)getModuleClassFromName:(const char *)name
-{
- return facebook::react::RETurboModuleClassProvider(name);
-}
-
-- (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:(const std::string &)name
-                                                     jsInvoker:(std::shared_ptr<facebook::react::CallInvoker>)jsInvoker
-{
- return facebook::react::RETurboModuleProvider(name, jsInvoker);
-}
-
-- (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:(const std::string &)name
-                                                      instance:(id<RCTTurboModule>)instance
-                                                     jsInvoker:(std::shared_ptr<facebook::react::CallInvoker>)jsInvoker
-{
- return facebook::react::RETurboModuleProvider(name, instance, jsInvoker);
-}
-
-- (id<RCTTurboModule>)getModuleInstanceFromClass:(Class)moduleClass
-{
- if (moduleClass == RCTImageLoader.class) {
-   return [[moduleClass alloc] initWithRedirectDelegate:nil loadersProvider:^NSArray<id<RCTImageURLLoader>> *{
-     return @[[RCTLocalAssetImageLoader new]];
-   } decodersProvider:^NSArray<id<RCTImageDataDecoder>> *{
-     return @[[RCTGIFImageDecoder new]];
-   }];
- } else if (moduleClass == RCTNetworking.class) {
-   return [[moduleClass alloc] initWithHandlersProvider:^NSArray<id<RCTURLRequestHandler>> *{
-     return @[
-       [RCTHTTPRequestHandler new],
-       [RCTDataRequestHandler new],
-       [RCTFileRequestHandler new],
-     ];
-   }];
- }
- return [moduleClass new];
-}
-
-@end
-``` 
-
-You can refer [to this diff](https://github.com/software-mansion-labs/reanimated-2-playground/commit/f6f2b77496bc00601150f98ea19a341f844d06a3) that presents the set of the above changes made to a fresh react native project in our [Playground repo](https://github.com/software-mansion-labs/reanimated-2-playground).
+:::

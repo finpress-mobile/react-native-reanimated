@@ -6,12 +6,12 @@ namespace reanimated {
 
 Mapper::Mapper(NativeReanimatedModule *module,
                unsigned long id,
-               jsi::Function &&mapper,
+               std::shared_ptr<jsi::Function> mapper,
                std::vector<std::shared_ptr<MutableValue>> inputs,
                std::vector<std::shared_ptr<MutableValue>> outputs):
 id(id),
 module(module),
-mapper(std::move(mapper)),
+mapper(mapper),
 inputs(inputs),
 outputs(outputs) {
   auto markDirty = [this, module]() {
@@ -19,19 +19,18 @@ outputs(outputs) {
     module->maybeRequestRender();
   };
   for (auto input : inputs) {
-    input->addListener(markDirty);
+    input->addListener(id, markDirty);
   }
 }
 
 void Mapper::execute(jsi::Runtime &rt) {
   dirty = false;
-  try {
-    mapper.callWithThis(rt, mapper);
-  }
-  catch(...) {
-    if (!module->errorHandler->raise()) {
-      throw;
-    }
+  mapper->callWithThis(rt, *mapper);
+}
+
+Mapper::~Mapper() {
+  for (auto input : inputs) {
+    input->removeListener(id);
   }
 }
 
