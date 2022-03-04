@@ -19,6 +19,10 @@ yarn add react-native@"${version}"
 cd android 
 ./gradlew clean
 
+# This task has to be explicitly run to ensure that third party NDK headers
+# are prepared before building.
+./gradlew externalNativeBuildCleanDebug
+
 FOR_HERMES=${for_hermes} ./gradlew :assembleDebug
 cd $ROOT
 
