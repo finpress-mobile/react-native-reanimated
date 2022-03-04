@@ -17,9 +17,9 @@ echo "Generating Android binaries for RN version '$version' and engine '$engine'
 yarn add react-native@"${version}"
 
 cd android 
-gradle clean
+./gradlew clean
 
-FOR_HERMES=${for_hermes} gradle :assembleDebug
+FOR_HERMES=${for_hermes} ./gradlew :assembleDebug
 cd $ROOT
 
 rm -rf android-npm/react-native-reanimated-"${version_name}-${engine}".aar
