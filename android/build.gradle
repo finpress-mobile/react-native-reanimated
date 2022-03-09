@@ -38,12 +38,12 @@ def reactNativeThirdParty = new File("$reactNative/ReactAndroid/src/main/jni/thi
 
 def HOME = System.getProperty("user.home")
 
-def FOR_HERMES = "";
+def FOR_HERMES = ""
 if(findProject(':app')) {
-    FOR_HERMES = project(':app').ext.react.enableHermes;
+    FOR_HERMES = project(':app').ext.react.enableHermes
 }
 else {
-    FOR_HERMES = System.getenv("FOR_HERMES") == "True";
+    FOR_HERMES = System.getenv("FOR_HERMES") == "True"
 }
 // You need to have following folders in this directory:
 //   - boost_1_63_0
@@ -294,11 +294,11 @@ def findNdkBuildFullPath() {
             return new File(ndkDir, getNdkBuildName()).getAbsolutePath()
         }
     }
-    
-    def Properties properties = new Properties()
+
+    Properties properties = new Properties()
     if (rootProject.file("local.properties").exists()) {
         properties.load(project.rootProject.file("local.properties").newDataInputStream())
-        def ndkDir=properties.getProperty("ndk.dir", null);
+        def ndkDir=properties.getProperty("ndk.dir", null)
         if(ndkDir)
         {
             return new File(ndkDir, getNdkBuildName()).getAbsolutePath()
@@ -465,5 +465,17 @@ tasks.whenTaskAdded { task ->
         extractSOFiles.dependsOn(prepareThirdPartyNdkHeaders)
         task.dependsOn(extractAARHeaders)
         task.dependsOn(extractSOFiles)
+    }
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'com.github.wordpress-mobile'
+                artifactId = 'react-native-reanimated'
+            }
+        }
     }
 }
