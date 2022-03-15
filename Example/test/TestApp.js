@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, LogBox } from 'react-native';
+import { FlatList, LogBox, View } from 'react-native';
 
 import { ScrollView } from 'react-native-gesture-handler';
 
@@ -16,10 +16,27 @@ import AnimatedReactionTest from './AnimatedReactionTest';
 import AnimationsTest from './Animations';
 import UpdatePropsTest from './UpdatePropsTest';
 import AdaptersTest from './AdaptersTest';
+import TransformsTest from './TransformsTest';
+import CustomLayout2 from './CustomLayout2';
+import CustomLayout3 from './CustomLayout3';
+import ModalInNavigation from './ModalInNavigation';
+import ModalInNavigationNativeStack from './ModalInNavigationNativeStack';
+import WithNavigation from './WithNavigation';
+import WithNavigationNested from './WithNavigationNested';
+import TestRemovalOrder from './TestRemovalOrder';
+import LayoutAnimationsRemovalTest from './LayoutAnimationsRemovalTest';
 
 LogBox.ignoreLogs(['Calling `getNode()`']);
 
 const SCREENS = {
+  LayoutAnimationsRemovalTest: {
+    screen: LayoutAnimationsRemovalTest,
+    title: 'test exiting animations',
+  },
+  TestRemovalOrder: {
+    screen: TestRemovalOrder,
+    title: 'test removal Order',
+  },
   SimpleTest: {
     screen: SimpleTest,
     title: '🆕 Simple test',
@@ -52,6 +69,34 @@ const SCREENS = {
     screen: AdaptersTest,
     title: '🆕 Adapters',
   },
+  TransformsTest: {
+    screen: TransformsTest,
+    title: '🆕 Transforms',
+  },
+  CustomLayout2: {
+    screen: CustomLayout2,
+    title: '🆕 Custom Layout - switch to layout animation',
+  },
+  CustomLayout3: {
+    screen: CustomLayout3,
+    title: '🆕 Custom Layout - stay with entering animation ',
+  },
+  ModalInNavigation: {
+    screen: ModalInNavigation,
+    title: '🆕 Modal In Navigation',
+  },
+  ModalInNavigationNativeStack: {
+    screen: ModalInNavigationNativeStack,
+    title: '🆕 Modal In Navigation - native stack',
+  },
+  WithNavigation: {
+    screen: WithNavigation,
+    title: '🆕 Layout Animations - with navigation ',
+  },
+  WithNavigationNested: {
+    screen: WithNavigationNested,
+    title: '🆕 Layout Animations - with navigation  Nested',
+  },
 };
 
 function MainScreen({ navigation }) {
@@ -78,21 +123,23 @@ const Stack = createStackNavigator();
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator>
-        <Stack.Screen
-          name="Home"
-          options={{ title: '🎬 Reanimated 2.x Examples' }}
-          component={MainScreen}
-        />
-        {Object.keys(SCREENS).map((name) => (
+      <View collapsable={false} style={{ flex: 1 }}>
+        <Stack.Navigator detachInactiveScreens={false}>
           <Stack.Screen
-            key={name}
-            name={name}
-            getComponent={() => SCREENS[name].screen}
-            options={{ title: SCREENS[name].title || name }}
+            name="Home"
+            options={{ title: '🎬 Reanimated 2.x Examples' }}
+            component={MainScreen}
           />
-        ))}
-      </Stack.Navigator>
+          {Object.keys(SCREENS).map((name) => (
+            <Stack.Screen
+              key={name}
+              name={name}
+              getComponent={() => SCREENS[name].screen}
+              options={{ title: SCREENS[name].title || name }}
+            />
+          ))}
+        </Stack.Navigator>
+      </View>
     </NavigationContainer>
   );
 }

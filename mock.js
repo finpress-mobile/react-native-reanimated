@@ -19,7 +19,9 @@ const {
 } = require('react-native');
 const ReanimatedV2 = require('./src/reanimated2/mock');
 
-function NOOP() {}
+function NOOP() {
+  // noop
+}
 
 function simulateCallbackFactory(...params) {
   return (callback) => {
@@ -75,12 +77,16 @@ function createTransitioningComponent(Component) {
       Component.name ||
       'Component'}`;
 
-    setNativeProps() {}
+    setNativeProps() {
+      // noop
+    }
 
-    animateNextTransition() {}
+    animateNextTransition() {
+      // noop
+    }
 
     render() {
-      return <Component {...this.props} />;
+      return React.createElement(Component, this.props);
     }
   };
 }
@@ -203,7 +209,9 @@ const Reanimated = {
   },
   diff: NOOP,
   diffClamp: NOOP,
+  interpolate: NOOP,
   interpolateNode: NOOP,
+  interpolateColor: NOOP,
   interpolateColors: NOOP,
   max: (a, b) => Math.max(getValue(a), getValue(b)),
   min: (a, b) => Math.min(getValue(a), getValue(b)),
