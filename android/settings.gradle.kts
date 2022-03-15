@@ -6,7 +6,7 @@ pluginManagement {
     plugins {
         id("com.android.library") version agpVersion
         id("de.undercouch.download") version downloadVersion
-        id("com.diffplug.gradle.spotless") version spotlessVersion
+        id("com.diffplug.spotless") version spotlessVersion
     }
     repositories {
         gradlePluginPortal()

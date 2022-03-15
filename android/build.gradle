@@ -7,11 +7,7 @@ plugins {
     id 'com.android.library'
     id 'maven-publish'
     id 'de.undercouch.download'
-    id 'com.diffplug.gradle.spotless' apply false
-}
-
-if (project == rootProject) {
-    apply from: 'spotless.gradle'
+    id 'com.diffplug.spotless'
 }
 
 def localProps = new Properties()
@@ -70,6 +66,13 @@ def follyReplaceContent = '''
   } while (r == -1 && errno == EINTR);
   return r;
 '''
+
+spotless {
+  java {
+    target 'src/main/java/**/*.java'
+    googleJavaFormat()
+  }
+}
 
 android {
     buildFeatures {
