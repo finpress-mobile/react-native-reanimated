@@ -17,6 +17,26 @@ echo "Generating Android binaries for RN version '$version' and engine '$engine'
 yarn add react-native@"${version}"
 
 cd android 
+
+echo "APPLY PATCH"
+versionNumber=${version_name}
+cd ./rnVersionPatch/$versionNumber
+rm -rf ../backup/*
+cp -r . ../backup
+if [ "$(find . | grep 'java')" ];
+then 
+  fileList=$(find . | grep -i 'java')
+  for file in $fileList; do
+    echo "COPY: $file"
+    cp ../../src/main/java/com/swmansion/reanimated/$file ../backup/$file
+    cp $file ../../src/main/java/com/swmansion/reanimated/$file
+  done
+else
+pwd
+  echo "NO PATCH";
+fi
+cd ../..
+
 ./gradlew clean
 
 # This task has to be explicitly run to ensure that third party NDK headers
@@ -24,6 +44,20 @@ cd android
 ./gradlew externalNativeBuildCleanDebug
 
 FOR_HERMES=${for_hermes} ./gradlew :assembleDebug
+
+cd ./rnVersionPatch/$versionNumber
+if [ $(find . | grep 'java') ];
+then 
+  echo "RESTORE BACKUP"
+  for file in $fileList; do
+    echo "BACKUP: $file"
+    cp ../backup/$file ../../src/main/java/com/swmansion/reanimated/$file
+  done
+  echo "CLEAR BACKUP"
+  rm -rf ../backup/*
+fi
+cd ../..
+
 cd $ROOT
 
 rm -rf android-npm/react-native-reanimated-"${version_name}-${engine}".aar
@@ -52,7 +86,9 @@ npm pack
 mv android android-npm
 mv android-temp android
 
-rm -rf ./lib
 rm -rf ./libSo
+rm -rf ./lib
+rm -rf ./android/rnVersionPatch/backup/*
+touch ./android/rnVersionPatch/backup/.gitkeep
 
 echo "Done!"

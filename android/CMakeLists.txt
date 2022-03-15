@@ -4,6 +4,11 @@ set (CMAKE_VERBOSE_MAKEFILE ON)
 set (CMAKE_CXX_STANDARD 14)
 set (CMAKE_CXX_FLAGS "-DFOLLY_NO_CONFIG=1 -DFOLLY_HAVE_CLOCK_GETTIME=1 -DFOLLY_HAVE_MEMRCHR=1 -DFOLLY_USE_LIBCPP=1 -DFOLLY_MOBILE=1 -DON_ANDROID -DONANDROID -DFOR_HERMES=${FOR_HERMES} -fexceptions -fno-omit-frame-pointer -frtti -Wno-sign-compare")
 
+if(${NATIVE_DEBUG})
+    set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -g")
+    set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g")
+endif()
+
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON CACHE INTERNAL "")
 
@@ -47,6 +52,8 @@ add_library(
         "./src/main/Common/cpp/Tools/RuntimeDecorator.cpp"
         "./src/main/Common/cpp/Tools/Scheduler.cpp"
         "./src/main/Common/cpp/Tools/WorkletEventHandler.cpp"
+        "./src/main/Common/cpp/Tools/FeaturesConfig.cpp"
+        "./src/main/Common/cpp/LayoutAnimations/LayoutAnimationsProxy.cpp"
 )
 
 # includes

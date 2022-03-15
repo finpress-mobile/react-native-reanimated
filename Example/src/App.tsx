@@ -1,90 +1,181 @@
 import React from 'react';
-import { FlatList, StyleSheet, Text, View, LogBox } from 'react-native';
-
-import { RectButton, ScrollView } from 'react-native-gesture-handler';
-
+import {
+  FlatList,
+  StyleSheet,
+  Text,
+  View,
+  LogBox,
+  Platform,
+  UIManager,
+  ScrollView,
+} from 'react-native';
+import { RectButton } from 'react-native-gesture-handler';
 import {
   createStackNavigator,
   StackNavigationProp,
 } from '@react-navigation/stack';
 import { NavigationContainer } from '@react-navigation/native';
+import {
+  Carousel,
+  CustomLayoutAnimationScreen,
+  DefaultAnimations,
+  Modal,
+  ModalNewAPI,
+  MountingUnmounting,
+  SpringLayoutAnimation,
+  SwipeableList,
+  NativeModals,
+} from './LayoutReanimation';
 
-import Reanimated1 from '../reanimated1/App';
-
-import ExtrapolationExample from './ExtrapolationExample';
 import AnimatedStyleUpdateExample from './AnimatedStyleUpdateExample';
-import WobbleExample from './WobbleExample';
-import DragAndSnapExample from './DragAndSnapExample';
-import ScrollEventExample from './ScrollEventExample';
-import ChatHeadsExample from './ChatHeadsExample';
-import MeasureExample from './MeasureExample';
-import SwipeableListExample from './SwipeableListExample';
-import ScrollableViewExample from './ScrollableViewExample';
-import ScrollToExample from './ScrollToExample';
 import AnimatedTabBarExample from './AnimatedTabBarExample';
+import ChatHeadsExample from './ChatHeadsExample';
+import { PagerExample } from './CustomHandler';
+import DragAndSnapExample from './DragAndSnapExample';
+import ExtrapolationExample from './ExtrapolationExample';
+import { KeyframeAnimation } from './LayoutReanimation/KeyframeAnimation';
 import LightboxExample from './LightboxExample';
 import LiquidSwipe from './LiquidSwipe';
+import MeasureExample from './MeasureExample';
+import { OlympicAnimation } from './LayoutReanimation/OlympicAnimation';
+import { ReactionsCounterExample } from './ReactionsCounterExample';
+// @ts-ignore JS file
+import Reanimated1 from '../reanimated1/App';
+import ScrollEventExample from './ScrollEventExample';
 import ScrollExample from './AnimatedScrollExample';
+import ScrollToExample from './ScrollToExample';
+import ScrollableViewExample from './ScrollableViewExample';
+import SwipeableListExample from './SwipeableListExample';
+import WobbleExample from './WobbleExample';
+import AnimatedListExample from './LayoutReanimation/AnimatedList';
+import { WaterfallGridExample } from './LayoutReanimation/WaterfallGridExample';
+
 LogBox.ignoreLogs(['Calling `getNode()`']);
+
+if (Platform.OS === 'android') {
+  if (UIManager.setLayoutAnimationEnabledExperimental) {
+    UIManager.setLayoutAnimationEnabledExperimental(true);
+  }
+}
 
 type Screens = Record<string, { screen: React.ComponentType; title?: string }>;
 
 const SCREENS: Screens = {
+  DefaultAnimations: {
+    screen: DefaultAnimations,
+    title: '🆕 Default layout animations',
+  },
+  DefaultTransistions: {
+    screen: WaterfallGridExample,
+    title: '🆕 Default layout transitions',
+  },
+  KeyframeAnimation: {
+    screen: KeyframeAnimation,
+    title: '🆕 Keyframe animation',
+  },
+  ParticipantList: {
+    screen: AnimatedListExample,
+    title: '🆕 Participant List',
+  },
+  OlympicAnimation: {
+    screen: OlympicAnimation,
+    title: '🆕 Olympic animation',
+  },
+  CustomLayoutAnimation: {
+    screen: CustomLayoutAnimationScreen,
+    title: '🆕 Custom layout animation',
+  },
+  ModalNewAPI: {
+    title: '🆕 ModalNewAPI',
+    screen: ModalNewAPI,
+  },
+  SpringLayoutAnimation: {
+    title: '🆕 Spring Layout Animation',
+    screen: SpringLayoutAnimation,
+  },
+  MountingUnmounting: {
+    title: '🆕 Mounting Unmounting',
+    screen: MountingUnmounting,
+  },
+  ReactionsCounterExample: {
+    screen: ReactionsCounterExample,
+    title: '🆕 Reactions counter',
+  },
+  SwipeableList: {
+    title: '🆕 Swipeable list',
+    screen: SwipeableList,
+  },
+  Modal: {
+    title: '🆕 Modal',
+    screen: Modal,
+  },
+  NativeModals: {
+    title: '🆕  Native modals (RN and Screens)',
+    screen: NativeModals,
+  },
+  Carousel: {
+    title: '🆕 Carousel',
+    screen: Carousel,
+  },
+  PagerExample: {
+    screen: PagerExample,
+    title: '🆕 Custom Handler Example - Pager',
+  },
   AnimatedStyleUpdate: {
     screen: AnimatedStyleUpdateExample,
-    title: '🆕 Animated Style Update',
+    title: 'Animated Style Update',
   },
   WobbleExample: {
     screen: WobbleExample,
-    title: '🆕 Animation Modifiers (Wobble Effect)',
+    title: 'Animation Modifiers (Wobble Effect)',
   },
   DragAndSnapExample: {
     screen: DragAndSnapExample,
-    title: '🆕 Drag and Snap',
+    title: 'Drag and Snap',
   },
   MeasureExample: {
     screen: MeasureExample,
-    title: '🆕 Synchronous Measure',
+    title: 'Synchronous Measure',
   },
   ScrollEventExample: {
     screen: ScrollEventExample,
-    title: '🆕 Scroll Events',
+    title: 'Scroll Events',
   },
   ChatHeadsExample: {
     screen: ChatHeadsExample,
-    title: '🆕 Chat Heads',
+    title: 'Chat Heads',
   },
   ScrollableToExample: {
     screen: ScrollToExample,
-    title: '🆕 scrollTo',
+    title: 'scrollTo',
   },
   SwipeableListExample: {
     screen: SwipeableListExample,
-    title: '🆕 (advanced) Swipeable List',
+    title: '(advanced) Swipeable List',
   },
   LightboxExample: {
     screen: LightboxExample,
-    title: '🆕 (advanced) Lightbox',
+    title: '(advanced) Lightbox',
   },
   ScrollableViewExample: {
     screen: ScrollableViewExample,
-    title: '🆕 (advanced) ScrollView imitation',
+    title: '(advanced) ScrollView imitation',
   },
   AnimatedTabBarExample: {
     screen: AnimatedTabBarExample,
-    title: '🆕 (advanced) Tab Bar Example',
+    title: '(advanced) Tab Bar Example',
   },
   LiquidSwipe: {
     screen: LiquidSwipe,
-    title: '🆕 Liquid Swipe Example',
+    title: 'Liquid Swipe Example',
   },
   ExtrapolationExample: {
     screen: ExtrapolationExample,
-    title: '🆕 Extrapolation Example',
+    title: 'Extrapolation Example',
   },
   ScrollExample: {
     screen: ScrollExample,
-    title: '🆕 Scroll Example',
+    title: 'Scroll Example',
   },
 };
 
@@ -155,7 +246,7 @@ function LaunchReanimated1({
 const Stack = createStackNavigator();
 
 const Reanimated2 = (setUseRea2: (useRea2: boolean) => void) => (
-  <Stack.Navigator>
+  <Stack.Navigator detachInactiveScreens={false}>
     <Stack.Screen
       name="Home"
       options={{ title: '🎬 Reanimated 2.x Examples' }}
