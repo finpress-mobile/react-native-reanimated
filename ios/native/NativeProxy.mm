@@ -244,6 +244,7 @@ std::shared_ptr<NativeReanimatedModule> createReanimatedModule(
 
   scheduler->setRuntimeManager(module);
 
+  std::weak_ptr<NativeReanimatedModule> weakModule = module;
   [reanimatedModule.nodesManager registerEventHandler:^(NSString *eventName, id<RCTEvent> event) {
     std::string eventNameString([eventName UTF8String]);
 
@@ -257,11 +258,14 @@ std::shared_ptr<NativeReanimatedModule> createReanimatedModule(
     }
 
     eventAsString = "{ NativeMap:" + eventAsString + "}";
-    jsi::Object global = module->runtime->global();
-    jsi::String eventTimestampName = jsi::String::createFromAscii(*module->runtime, "_eventTimestamp");
-    global.setProperty(*module->runtime, eventTimestampName, CACurrentMediaTime() * 1000);
-    module->onEvent(eventNameString, eventAsString);
-    global.setProperty(*module->runtime, eventTimestampName, jsi::Value::undefined());
+
+    if (auto module = weakModule.lock()) {
+      jsi::Object global = module->runtime->global();
+      jsi::String eventTimestampName = jsi::String::createFromAscii(*module->runtime, "_eventTimestamp");
+      global.setProperty(*module->runtime, eventTimestampName, CACurrentMediaTime() * 1000);
+      module->onEvent(eventNameString, eventAsString);
+      global.setProperty(*module->runtime, eventTimestampName, jsi::Value::undefined());
+    }
   }];
 
   return module;
