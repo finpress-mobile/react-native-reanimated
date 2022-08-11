@@ -34,7 +34,6 @@ import Animated, {
   withSequence,
   withDecay,
   useWorkletCallback,
-  createWorklet,
   runOnUI,
   useAnimatedReaction,
   interpolateColor,
@@ -46,6 +45,14 @@ import Animated, {
   createAnimatedPropAdapter,
   useAnimatedProps,
   useAnimatedRef,
+  TimingAnimation,
+  SpringAnimation,
+  DecayAnimation,
+  DelayAnimation,
+  RepeatAnimation,
+  SequenceAnimation,
+  StyleLayoutAnimation,
+  Animation,
   // eslint-disable-next-line import/no-unresolved
 } from 'react-native-reanimated';
 
@@ -71,9 +78,8 @@ const SomeFCWithRef = forwardRef((props: ViewProps) => {
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 const AnimatedImage = Animated.createAnimatedComponent(Image);
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList);
-const AnimatedTypedFlatList = Animated.createAnimatedComponent<
-  FlatListProps<Item[]>
->(FlatList);
+const AnimatedTypedFlatList =
+  Animated.createAnimatedComponent<FlatListProps<Item[]>>(FlatList);
 
 // Function Component -> Animated Function Component
 const AnimatedFC = Animated.createAnimatedComponent(SomeFC);
@@ -348,16 +354,15 @@ function AnimatedGestureHandlerTest() {
 
 function AnimatedPinchGestureHandlerTest() {
   const x = useSharedValue(0);
-  const gestureHandler = useAnimatedGestureHandler<PinchGestureHandlerGestureEvent>(
-    {
+  const gestureHandler =
+    useAnimatedGestureHandler<PinchGestureHandlerGestureEvent>({
       onActive: (event) => {
         x.value = event.scale;
       },
       onEnd: () => {
         x.value = withTiming(1);
       },
-    }
-  );
+    });
   const animatedStyle = useAnimatedStyle(() => {
     return {
       transform: [
@@ -634,21 +639,6 @@ function UseWorkletCallbackTest() {
   const workletCallback = useWorkletCallback((a: number, b: number) => {
     return a + b;
   }, []);
-
-  runOnUI(() => {
-    const res = workletCallback(1, 1);
-
-    console.log(res);
-  })();
-
-  return <Animated.View style={styles.container} />;
-}
-
-// createWorklet
-function CreateWorkletTest() {
-  const workletCallback = createWorklet((a: number, b: number) => {
-    return a + b;
-  });
 
   runOnUI(() => {
     const res = workletCallback(1, 1);

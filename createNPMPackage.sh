@@ -7,8 +7,8 @@ ROOT=$(pwd)
 unset CI
 
 # Specify the RN version and engine to be used for generating the Android binaries
-version="0.66.2"
-version_name="66"
+version="0.69.4"
+version_name="69"
 for_hermes="True"
 engine="hermes"
 
@@ -75,14 +75,11 @@ yarn add react-native@"${version}" --dev
 mv android android-temp
 mv android-npm android
 
+cp -R android/build build_output
+cd android && ./gradlew clean && cd ..
 yarn run type:generate
-
 npm pack
 
-mv android android-npm
-mv android-temp android
-
-rm -rf ./libSo
 rm -rf ./lib
 rm -rf ./android/rnVersionPatch/backup/*
 touch ./android/rnVersionPatch/backup/.gitkeep
