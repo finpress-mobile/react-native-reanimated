@@ -23,7 +23,7 @@ if (isExpoLinked) {
             }
         }
 
-        compileSdkVersion safeExtGet('compileSdkVersion', 30)
+        compileSdkVersion safeExtGet('compileSdkVersion', 31)
 
         sourceSets {
             main.manifest.srcFile 'src/AndroidManifest.xml'
