@@ -5,7 +5,7 @@ configurations.maybeCreate("default")
 
 apply plugin: 'maven-publish'
 
-def reactNativeVersion = "0.66.2"
+def reactNativeVersion = "0.69.4"
 def engine = "hermes"
 
 def (major, minor, patch) = reactNativeVersion.tokenize('.')
