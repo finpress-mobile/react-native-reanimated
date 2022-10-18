@@ -59,21 +59,7 @@ cd $ROOT
 rm -rf android-npm/react-native-reanimated-"${version_name}-${engine}".aar
 cp android/build/outputs/aar/*.aar android-npm/react-native-reanimated-"${version_name}-${engine}".aar
 
-rm -rf libSo
-mkdir libSo
-cd libSo
-mkdir fbjni
-cd fbjni
-wget https://repo1.maven.org/maven2/com/facebook/fbjni/fbjni/0.2.2/fbjni-0.2.2.aar
-unzip fbjni-0.2.2.aar 
-rm -r $(find . ! -name '.' ! -name 'jni' -maxdepth 1)
-rm $(find . -name '*libc++_shared.so')
-cd ../..
-
 yarn add react-native@"${version}" --dev
-
-mv android android-temp
-mv android-npm android
 
 cp -R android/build build_output
 cd android && ./gradlew clean && cd ..
