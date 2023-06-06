@@ -6,66 +6,60 @@ ROOT=$(pwd)
 
 unset CI
 
-versions=("0.69.1" "0.68.2" "0.67.3" "0.66.3" "0.65.1")
-version_name=("69" "68" "67" "66" "65")
+# Specify the RN version and engine to be used for generating the Android binaries
+version="0.69.4"
+version_name="69"
+for_hermes="True"
+engine="hermes"
 
-for index in {0..4}
-do
-  yarn add react-native@"${versions[$index]}"
-  for for_hermes in "True" "False"
-  do
-    engine="jsc"
-    if [ "$for_hermes" == "True" ]; then
-      engine="hermes"
-    fi
-    echo "engine=${engine}"
+echo "Generating Android binaries for RN version '$version' and engine '$engine'"
 
-    cd android 
+yarn add react-native@"${version}"
 
-    echo "APPLY PATCH"
-    versionNumber=${version_name[$index]}
-    cd ./rnVersionPatch/$versionNumber
-    rm -rf ../backup/*
-    cp -r . ../backup
-    if [ "$(find . | grep 'java')" ];
-    then 
-      fileList=$(find . | grep -i 'java')
-      for file in $fileList; do
-        echo "COPY: $file"
-        cp ../../src/main/java/com/swmansion/reanimated/$file ../backup/$file
-        cp $file ../../src/main/java/com/swmansion/reanimated/$file
-      done
-    else
-    pwd
-      echo "NO PATCH";
-    fi
-    cd ../..
+cd android 
 
-    ./gradlew clean
-
-    CLIENT_SIDE_BUILD="False" FOR_HERMES=${for_hermes} ./gradlew :assembleDebug --no-build-cache --rerun-tasks
-
-    cd ./rnVersionPatch/$versionNumber
-    if [ $(find . | grep 'java') ];
-    then 
-      echo "RESTORE BACKUP"
-      for file in $fileList; do
-        echo "BACKUP: $file"
-        cp ../backup/$file ../../src/main/java/com/swmansion/reanimated/$file
-      done
-      echo "CLEAR BACKUP"
-      rm -rf ../backup/*
-    fi
-    cd ../..
-
-    cd $ROOT
-
-    rm -rf android/react-native-reanimated-"${version_name[$index]}-${engine}".aar
-    cp android/build/outputs/aar/*.aar android/react-native-reanimated-"${version_name[$index]}-${engine}".aar
+echo "APPLY PATCH"
+versionNumber=${version_name}
+cd ./rnVersionPatch/$versionNumber
+rm -rf ../backup/*
+cp -r . ../backup
+if [ "$(find . | grep 'java')" ];
+then 
+  fileList=$(find . | grep -i 'java')
+  for file in $fileList; do
+    echo "COPY: $file"
+    cp ../../src/main/java/com/swmansion/reanimated/$file ../backup/$file
+    cp $file ../../src/main/java/com/swmansion/reanimated/$file
   done
-done
+else
+pwd
+  echo "NO PATCH";
+fi
+cd ../..
 
-yarn add react-native@"${versions[0]}" --dev
+./gradlew clean
+
+FOR_HERMES=${for_hermes} ./gradlew :assembleDebug
+
+cd ./rnVersionPatch/$versionNumber
+if [ $(find . | grep 'java') ];
+then 
+  echo "RESTORE BACKUP"
+  for file in $fileList; do
+    echo "BACKUP: $file"
+    cp ../backup/$file ../../src/main/java/com/swmansion/reanimated/$file
+  done
+  echo "CLEAR BACKUP"
+  rm -rf ../backup/*
+fi
+cd ../..
+
+cd $ROOT
+
+rm -rf android-npm/react-native-reanimated-"${version_name}-${engine}".aar
+cp android/build/outputs/aar/*.aar android-npm/react-native-reanimated-"${version_name}-${engine}".aar
+
+yarn add react-native@"${version}" --dev
 
 cp -R android/build build_output
 cd android && ./gradlew clean && cd ..

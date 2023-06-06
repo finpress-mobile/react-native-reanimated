@@ -1,0 +1,32 @@
+import groovy.json.JsonSlurper
+import java.util.regex.Matcher
+import java.util.regex.Pattern
+configurations.maybeCreate("default")
+
+apply plugin: 'maven-publish'
+
+def reactNativeVersion = "0.69.4"
+def engine = "hermes"
+
+def (major, minor, patch) = reactNativeVersion.tokenize('.')
+def minorCopy = Integer.parseInt(minor)
+def aar = file("react-native-reanimated-${minorCopy}-${engine}.aar")
+
+if (!aar.exists()) {
+    throw new GradleException('No aar for react-native-reanimated found.')
+}
+
+artifacts.add("default", aar)
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                groupId = 'com.github.wordpress-mobile'
+                artifactId = 'react-native-reanimated'
+                artifact(aar)
+
+            }
+        }
+    }
+} 

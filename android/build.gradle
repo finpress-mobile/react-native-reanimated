@@ -351,7 +351,7 @@ buildscript {
         }
     }
     dependencies {
-        classpath "com.android.tools.build:gradle:7.1.1"
+        classpath "com.android.tools.build:gradle:7.2.1"
         classpath "de.undercouch:gradle-download-task:5.0.1"
         classpath "com.diffplug.spotless:spotless-plugin-gradle:5.15.0"
     }
@@ -361,15 +361,15 @@ if (project == rootProject) {
     apply from: "spotless.gradle"
 }
 
-apply plugin: "com.android.library"
-apply plugin: "maven-publish"
-apply plugin: "de.undercouch.download"
+apply plugin: 'com.android.library'
+apply plugin: 'maven-publish'
+apply plugin: 'de.undercouch.download'
 
 android {
-    compileSdkVersion safeExtGet("compileSdkVersion", 30)
+    compileSdkVersion 33
     defaultConfig {
-        minSdkVersion safeExtGet("minSdkVersion", 16)
-        targetSdkVersion safeExtGet("targetSdkVersion", 30)
+        minSdkVersion 24
+        targetSdkVersion 33
         versionCode 1
         versionName "1.0"
         externalNativeBuild {
@@ -650,20 +650,31 @@ task packageNdkLibs(type: Copy) {
 }
 
 repositories {
+    if (project == rootProject) {
+        maven { url "https://a8c-libs.s3.amazonaws.com/android/react-native-mirror" }
+    } else {
+        maven {
+            // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
+            url "$reactNative/android"
+        }
+        maven {
+            // Android JSC is installed from npm
+            url "$reactNative/../jsc-android/dist"
+        }
+    }
     mavenCentral()
-    mavenLocal()
-    maven {
-        // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
-        url "$reactNative/android"
-    }
-    maven {
-        // Android JSC is installed from npm
-        url "$reactNative/../jsc-android/dist"
-    }
     google()
 }
 
 dependencies {
+    //noinspection GradleDynamicVersion
+    if (project == rootProject) {
+        // If this is the root project (e.g. Jitpack), specify a version
+        implementation 'com.facebook.react:react-native:0.69.4'
+    } else {
+        //noinspection GradleDynamicVersion
+        api "com.facebook.react:react-native:+"
+    }
     // noinspection GradleDynamicVersion
     implementation "com.facebook.yoga:proguard-annotations:1.19.0"
     if (isDeveloperMode()) {
@@ -672,7 +683,6 @@ dependencies {
     else {
         implementation "com.facebook.fbjni:fbjni-java-only:" + FBJNI_VERSION
     }
-    implementation "com.facebook.react:react-native:+" // From node_modules
     implementation "androidx.transition:transition:1.1.0"
     extractHeaders("com.facebook.fbjni:fbjni:" + FBJNI_VERSION + ":headers")
     extractSO("com.facebook.fbjni:fbjni:" + FBJNI_VERSION)
