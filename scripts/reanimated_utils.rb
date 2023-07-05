@@ -18,7 +18,7 @@ def find_config()
   }
 
   # If the user set a custom location for where to look for React Native, use that
-  custom_react_native_node_modules_dir = ENV.fetch('REACT_NATIVE_NODE_MODULES_DIR')
+  custom_react_native_node_modules_dir = ENV['REACT_NATIVE_NODE_MODULES_DIR']
   if custom_react_native_node_modules_dir.nil?
     react_native_node_modules_dir = File.join(File.dirname(`cd "#{Pod::Config.instance.installation_root.to_s}" && node --print "require.resolve('react-native/package.json')"`), '..')
   else
